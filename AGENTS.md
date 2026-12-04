@@ -13,7 +13,7 @@ Why each default is set the way it is — the reasoning these rules leave out �
 - **Node 24, pnpm 12**, pinned in `.nvmrc`, `engines` and `packageManager`. Keep `minimumReleaseAge: 4320` and `nodeLinker: isolated` in `pnpm-workspace.yaml`; leave `pmOnFail` unset (reason in the file).
 - **oxc, not eslint/prettier** — `.oxlintrc.json`, `.oxfmtrc.json`, rules deliberately minimal.
 - **TypeScript without a build step.** `scripts/check-policy-parity.ts` and the three `*.config.ts` run on Node's type stripping. `tsconfig.json` sets `erasableSyntaxOnly`: no enums, no parameter properties. A non-JS downstream repo drops `tsconfig.json`, the `typecheck` script and the types.
-- **Hooks:** Husky runs `lint-staged` on pre-commit and `commitlint` on commit-msg. `README.md` and `AGENTS.md` are free-form prose and stay out of `oxfmt`.
+- **Hooks:** lefthook (`lefthook.yml`) runs oxlint/oxfmt on staged files on pre-commit and `commitlint` on commit-msg, calling the tools through `node_modules/.bin/`, never `pnpm exec` or a script (reason in the file). `README.md` and `AGENTS.md` are free-form prose and stay out of `oxfmt`.
 - **Conventional Commits** via `@commitlint/config-conventional`. Never `--no-verify` unless asked.
 - **release-please** (`release-please-config.json`, `.release-please-manifest.json`, `release.yml`): `release-type: node`, `v`-prefixed tags. Downstream repos reset to `0.0.0` per README → _Resetting release-please_.
 - **Dependabot:** one grouped minor/patch PR per ecosystem, majors separate, 3-day cooldown. The security-update blocks in `.github/dependabot.yml` must never get `target-branch` (reason in the file).

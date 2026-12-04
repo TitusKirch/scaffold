@@ -11,7 +11,7 @@ This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.
 
 ## Development setup
 
-Requires Node **24+** and pnpm **12**. After cloning, `pnpm install` wires the husky hooks. `pnpm check` is the gate CI runs — keep it green before you push; `pnpm check:fix` fixes lint and format.
+Requires Node **24+** and pnpm **12**. After cloning, `pnpm install` wires the lefthook hooks. `pnpm check` is the gate CI runs — keep it green before you push; `pnpm check:fix` fixes lint and format.
 
 ## Branching & PRs
 
@@ -20,7 +20,7 @@ Requires Node **24+** and pnpm **12**. After cloning, `pnpm install` wires the h
 3. One concern per PR.
 4. Changing a default? Update the README, this file or the comment beside it.
 
-Husky lints and formats staged files on commit; if a hook fails, fix it and commit again — **no `--no-verify`** unless explicitly asked.
+lefthook lints and formats staged files on commit; if a hook fails, fix it and commit again — **no `--no-verify`** unless explicitly asked.
 
 ## AI agents
 

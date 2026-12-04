@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/evilmartians/lefthook/v2.2.4/schema.json
+
+# Git hooks. `pnpm install` wires them through the `prepare` script.
+#
+# THE TOOLS ARE CALLED THROUGH `node_modules/.bin/`, NOT `pnpm exec` OR A
+# `package.json` SCRIPT. Every `pnpm` call starts Node first (~0.1–0.15 s), and
+# a hook makes four of them: measured on this repo, the same jobs take ~0.6 s
+# through pnpm and ~0.2 s called directly. Nothing is duplicated by it — the
+# rules live in `.oxlintrc.json` / `.oxfmtrc.json`, which both paths read. The
+# `package.json` scripts stay for people and CI; they lint the whole repo (`.`),
+# which a hook must not do — `--fix` would rewrite files outside the commit.
+#
+# lefthook hides unstaged changes while the jobs run, so a partially staged
+# file is formatted and committed as staged; the rest stays unstaged.
+
+pre-commit:
+  parallel: true
+  jobs:
+    # README.md and AGENTS.md are free-form prose and stay out of oxfmt.
+    - name: markdown
+      glob: '*.md'
+      exclude:
+        - 'README.md'
+        - 'AGENTS.md'
+        - '**/README.md'
+        - '**/AGENTS.md'
+      run: node_modules/.bin/oxfmt {staged_files}
+      stage_fixed: true
+
+    - name: data
+      glob: '*.{json,jsonc,yml,yaml}'
+      exclude:
+        - 'pnpm-lock.yaml'
+      run: node_modules/.bin/oxfmt {staged_files}
+      stage_fixed: true
+
+    # Lint before format, in sequence: both rewrite the same files.
+    - name: code
+      glob: '*.{js,ts,mjs,cjs}'
+      group:
+        jobs:
+          - run: node_modules/.bin/oxlint --fix --deny-warnings {staged_files}
+            stage_fixed: true
+          - run: node_modules/.bin/oxfmt {staged_files}
+            stage_fixed: true
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: node_modules/.bin/commitlint --edit {1}

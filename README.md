@@ -21,7 +21,7 @@ After clicking **Use this template**:
 1. Clone your new repo.
 2. Replace the placeholders listed in [Customising the template](#-customising-the-template).
 3. Reset release-please as described in [Resetting release-please](#-resetting-release-please).
-4. `pnpm install` — Husky activates the hooks via the `prepare` script.
+4. `pnpm install` — lefthook activates the hooks via the `prepare` script.
 5. Add your project code and ship the first commit:
 
    ```bash
@@ -33,7 +33,7 @@ After clicking **Use this template**:
 - **🟢 Node + pnpm pinned** — `.nvmrc` (Node 24), `pnpm-workspace.yaml` (pnpm 12 with sane defaults), `package.json` with `packageManager`.
 - **🧹 Lint & format via oxc** — `.oxlintrc.json`, `.oxfmtrc.json`, single `pnpm check` gate.
 - **🔷 TypeScript, no build step** — meta scripts and tool configs are `.ts`, run straight off Node 24's native type stripping; `tsconfig.json` + `pnpm typecheck`.
-- **🪝 Commit hooks** — Husky + `lint-staged` + `commitlint` enforcing Conventional Commits.
+- **🪝 Commit hooks** — lefthook running oxlint/oxfmt on staged files + `commitlint` enforcing Conventional Commits.
 - **🤖 Dependency PRs** — Dependabot (npm weekly, actions monthly) + `taze.config.ts` for interactive upgrades.
 - **🔁 release-please** — full workflow + config + manifest so the new repo can publish from its first commit.
 - **🛡️ GitHub workflows as calls** — six stubs pointing at central bodies in [`kirchDev/workflows`](https://github.com/kirchDev/workflows): CI, CodeQL, release-please, the promotion PR and the two queue workflows. 164 lines of trigger instead of a copied pipeline, and a central fix arrives by Dependabot bump.
@@ -111,10 +111,10 @@ Single word, brandable, language-neutral. Future stack-specific templates can si
 
 ## 🤝 Contributing
 
-PRs welcome. Conventional Commits required (enforced via commitlint). Husky runs the project's linters/formatters on `git commit`.
+PRs welcome. Conventional Commits required (enforced via commitlint). lefthook runs the project's linters/formatters on `git commit`.
 
 > [!TIP]
-> Run `pnpm check:fix` before pushing — CI will catch what husky missed.
+> Run `pnpm check:fix` before pushing — CI will catch what the hooks missed.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
 
