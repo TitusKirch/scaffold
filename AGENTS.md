@@ -10,20 +10,20 @@ Why each default is set the way it is — the reasoning these rules leave out �
 
 ## Conventions
 
-- **Node 24, pnpm 12**, pinned in `.nvmrc`, `engines` and `packageManager`. Keep `minimumReleaseAge: 4320` and `nodeLinker: isolated` in `pnpm-workspace.yaml`; leave `pmOnFail` unset (reason in the file).
+- **`pnpm-workspace.yaml`:** keep `minimumReleaseAge: 4320` and `nodeLinker: isolated`; leave `pmOnFail` unset (reason in the file).
 - **oxc, not eslint/prettier** — `.oxlintrc.json`, `.oxfmtrc.json`, rules deliberately minimal.
-- **TypeScript without a build step.** `scripts/check-policy-parity.ts` and the three `*.config.ts` run on Node's type stripping. `tsconfig.json` sets `erasableSyntaxOnly`: no enums, no parameter properties. A non-JS downstream repo drops `tsconfig.json`, the `typecheck` script and the types.
-- **Hooks:** Husky runs `lint-staged` on pre-commit and `commitlint` on commit-msg. `README.md` and `AGENTS.md` are free-form prose and stay out of `oxfmt`.
+- **TypeScript without a build step.** The `scripts/*.ts` and `*.config.ts` files run on Node's type stripping. `tsconfig.json` sets `erasableSyntaxOnly`: no enums, no parameter properties. A non-JS downstream repo drops `tsconfig.json`, the `typecheck` script and the types.
+- **Hooks:** lefthook (`lefthook.yml`) runs oxlint/oxfmt on staged files on pre-commit and `commitlint` on commit-msg, calling the tools through `node_modules/.bin/`, never `pnpm exec` or a script (reason in the file). `README.md` and `AGENTS.md` are free-form prose and stay out of `oxfmt`.
 - **Conventional Commits** via `@commitlint/config-conventional`. Never `--no-verify` unless asked.
-- **release-please** (`release-please-config.json`, `.release-please-manifest.json`, `release-please.yml`): `release-type: node`, `v`-prefixed tags. Downstream repos reset to `0.0.0` per README → _Resetting release-please_.
-- **Dependabot:** one grouped minor/patch PR per ecosystem, majors separate, 3-day cooldown. The security-update blocks in `.github/dependabot.yml` must never get `target-branch` (reason in the file).
+- **release-please** (`release-please-config.json`, `.release-please-manifest.json`, `release.yml`): downstream repos reset to `0.0.0` per README → _Resetting release-please_.
+- **Dependabot:** the security-update blocks in `.github/dependabot.yml` must never get `target-branch` (reason in the file).
 
 ## Workflows are calls, not copies
 
 Every `.github/workflows/*.yml` is a stub calling a body in [`kirchDev/workflows`](https://github.com/kirchDev/workflows), pinned to a commit SHA with the version as a trailing comment; Dependabot raises the bumps.
 
 - **Never paste a body back in.** A stub that almost fits needs an input on the body or an own job beside the call — see `docs/1.guides/2.add-a-body.md` there.
-- A repo that publishes adds its own job to `release-please.yml`, gated on `needs.release-please.outputs.release-created`.
+- A repo that publishes adds its own job to `release.yml`, gated on `needs.release-please.outputs.release-created`.
 - A compiled language goes into `codeql.yml`'s `languages` input, not a forked workflow.
 - `ci.yml` runs the `check` script, so a new check needs no workflow change.
 
