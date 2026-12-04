@@ -22,6 +22,10 @@ Requires Node **24+** and pnpm **12**. After cloning, `pnpm install` wires the l
 
 lefthook lints and formats staged files on commit; if a hook fails, fix it and commit again — **no `--no-verify`** unless explicitly asked.
 
+## Releases
+
+release-please releases from `main`: `feat:` and `fix:` commits open a release PR there, and merging it tags the version. `dev` reaches `main` through the promotion PR — merge that one with a merge commit, never a squash, or release-please cuts nothing.
+
 ## AI agents
 
 Agent guidance lives in [`AGENTS.md`](AGENTS.md). Claude Code (v2.1.277+) loads it only while no `CLAUDE.md` or `CLAUDE.local.md` sits in or above the working directory — don't add a `CLAUDE.md`.
