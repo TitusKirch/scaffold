@@ -36,7 +36,7 @@ After clicking **Use this template**:
 - **🪝 Commit hooks** — lefthook running oxlint/oxfmt on staged files + `commitlint` enforcing Conventional Commits.
 - **🤖 Dependency PRs** — Dependabot (npm weekly, actions monthly) + `taze.config.ts` for interactive upgrades.
 - **🔁 release-please** — full workflow + config + manifest so the new repo can publish from its first commit.
-- **🛡️ GitHub workflows as calls** — six stubs pointing at central bodies in [`kirchDev/workflows`](https://github.com/kirchDev/workflows): CI, CodeQL, release-please, the promotion PR and the two queue workflows. 164 lines of trigger instead of a copied pipeline, and a central fix arrives by Dependabot bump.
+- **🛡️ GitHub workflows as calls** — stubs pointing at central bodies in [`kirchDev/workflows`](https://github.com/kirchDev/workflows): CI, CodeQL, release-please, the promotion PR, the queue workflows and the release-owned-files guard. A few lines of trigger instead of a copied pipeline, and a central fix arrives by Dependabot bump.
 - **📋 Issue / PR templates** — bug report and feature request (`.yml` forms), questions routed to Discord, plus a PR checklist.
 - **📄 Standard meta** — `LICENSE`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`.
 - **🤖 Agent-ready** — `AGENTS.md`, `.tituskirch-skills.json`, baseline `.claude/settings.json` permissions, `pnpm skills:update` wiring.
