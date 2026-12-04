@@ -43,7 +43,7 @@
     "skills:update": "pnpm dlx skills@latest update -p -y",
     "taze": "taze",
     "taze:w": "taze -w",
-    "prepare": "lefthook install"
+    "prepare": "node scripts/install-hooks.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
