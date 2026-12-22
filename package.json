@@ -5,6 +5,7 @@
   "private": true,
   "description": "Language-agnostic baseline template for new kirchDev repositories.",
   "keywords": [
+    "bumpthis",
     "commitlint",
     "conventional-commits",
     "dependabot",
@@ -15,7 +16,6 @@
     "oxfmt",
     "oxlint",
     "pnpm",
-    "release-please",
     "scaffold",
     "template",
     "typescript"
