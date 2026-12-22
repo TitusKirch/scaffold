@@ -1,6 +1,6 @@
 # scaffold
 
-A **GitHub template repository**: the meta layer (lint, format, hooks, CI, CodeQL, Dependabot, release-please, issue/PR templates, meta docs) every new kirchDev repo starts with. There is no application code, and downstream code can be any stack — so every default must make sense for _every_ repo created from it, not one project type.
+A **GitHub template repository**: the meta layer (lint, format, hooks, CI, CodeQL, Dependabot, bumpthis, issue/PR templates, meta docs) every new kirchDev repo starts with. There is no application code, and downstream code can be any stack — so every default must make sense for _every_ repo created from it, not one project type.
 
 Why each default is set the way it is — the reasoning these rules leave out — is in `docs/1.concepts/`.
 
@@ -15,7 +15,7 @@ Why each default is set the way it is — the reasoning these rules leave out �
 - **TypeScript without a build step.** The `scripts/*.ts` and `*.config.ts` files run on Node's type stripping. `tsconfig.json` sets `erasableSyntaxOnly`: no enums, no parameter properties. A non-JS downstream repo drops `tsconfig.json`, the `typecheck` script and the types.
 - **Hooks:** lefthook (`lefthook.yml`) runs oxlint/oxfmt on staged files on pre-commit and `commitlint` on commit-msg, calling the tools through `node_modules/.bin/`, never `pnpm exec` or a script (reason in the file). `README.md` and `AGENTS.md` are free-form prose and stay out of `oxfmt`.
 - **Conventional Commits** via `@commitlint/config-conventional`. Never `--no-verify` unless asked.
-- **release-please** (`release-please-config.json`, `.release-please-manifest.json`, `release.yml`): downstream repos reset to `0.0.0` per README → _Resetting release-please_.
+- **bumpthis** (`bumpthis.toml`, `release.yml`) reads the current version from the tags. Downstream repos reset `package.json` to `0.0.0` per README → _Resetting the version_.
 - **Dependabot:** the security-update blocks in `.github/dependabot.yml` must never get `target-branch` (reason in the file).
 
 ## Workflows are calls, not copies
@@ -23,18 +23,18 @@ Why each default is set the way it is — the reasoning these rules leave out �
 Every `.github/workflows/*.yml` is a stub calling a body in [`kirchDev/workflows`](https://github.com/kirchDev/workflows), pinned to a commit SHA with the version as a trailing comment; Dependabot raises the bumps.
 
 - **Never paste a body back in.** A stub that almost fits needs an input on the body or an own job beside the call — see `docs/1.guides/2.add-a-body.md` there.
-- A repo that publishes adds its own job to `release.yml`, gated on `needs.release-please.outputs.release-created`.
+- A repo that publishes adds its own job to `release.yml`, gated on `needs.release.outputs.release-created`.
 - A compiled language goes into `codeql.yml`'s `languages` input, not a forked workflow.
 - `ci.yml` runs the `check` script, so a new check needs no workflow change.
 
 ## Branching model
 
-`dev` is the integration branch: branch off and PR into `dev`; the promotion PR (`promotion-pr.yml`) rolls `dev` into `stage` if that branch exists, else into `main`; release-please releases from `main`.
+`dev` is the integration branch: branch off and PR into `dev`; the promotion PR (`promotion-pr.yml`) rolls `dev` into `stage` if that branch exists, else into `main`; bumpthis releases from `main`.
 
 > [!IMPORTANT]
 > A repo created from this template has the `dev` config but **no `dev` branch**. Create it before the first Dependabot run — with `target-branch: 'dev'` pointing nowhere, Dependabot opens nothing.
 
-- Merge the promotion PR with a **merge commit, never a squash** — a squash collapses the `feat:`/`fix:` commits into one `chore:` and release-please cuts nothing.
+- Merge the promotion PR with a **merge commit, never a squash** — a squash collapses the `feat:`/`fix:` commits into one `chore:` and bumpthis cuts nothing.
 - **Main-only** is three removals: delete `promotion-pr.yml`, drop both `target-branch: 'dev'` lines from `.github/dependabot.yml`, set `pr.base` to `"main"` in `.tituskirch-skills.json`. Leave `dev` in the `ci.yml`/`codeql.yml` branch filters: a missing branch is a no-op, and without it PRs into `dev` get no CI.
 - A variant that only deletes stays documented here, never vendored as files.
 

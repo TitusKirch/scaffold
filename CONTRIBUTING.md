@@ -24,7 +24,7 @@ lefthook lints and formats staged files on commit; if a hook fails, fix it and c
 
 ## Releases
 
-release-please releases from `main`: `feat:` and `fix:` commits open a release PR there, and merging it tags the version. `dev` reaches `main` through the promotion PR — merge that one with a merge commit, never a squash, or release-please cuts nothing.
+bumpthis releases from `main`: `feat:` and `fix:` commits open a release PR there, and merging it tags the version. `dev` reaches `main` through the promotion PR — merge that one with a merge commit, never a squash, or bumpthis cuts nothing.
 
 ## AI agents
 
