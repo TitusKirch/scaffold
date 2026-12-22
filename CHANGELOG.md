@@ -1,5 +1,11 @@
 # Changelog
 
+# 0.7.0 (2026-12-22)
+
+## Features
+
+- **hooks:** replace husky and lint-staged with lefthook (#84, [c249d1a](https://github.com/tituskirch/scaffold/commit/c249d1ac77da933307e2b20173245394008ab148))
+
 ## [0.6.0](https://github.com/TitusKirch/scaffold/compare/v0.5.0...v0.6.0) (2026-11-25)
 
 
