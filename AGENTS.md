@@ -46,7 +46,7 @@ Every `.github/workflows/*.yml` is a stub calling a body in [`kirchDev/workflows
 
 ## Agent setup
 
-- `.tituskirch-skills.json` configures the [TitusKirch skills](https://github.com/TitusKirch/skills); change it through the `update-tituskirch-skills` skill.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to add repository preferences if needed.
 - The skills are installed with `pnpm dlx skills add TitusKirch/skills`, never vendored. `pnpm skills:update` refreshes the project-scoped ones in `skills-lock.json`.
 - `.claude/settings.local.json` holds per-machine overrides and is gitignored.
 
