@@ -39,7 +39,7 @@ After clicking **Use this template**:
 - **🛡️ GitHub workflows as calls** — stubs pointing at central bodies in [`kirchDev/workflows`](https://github.com/kirchDev/workflows): CI, CodeQL, bumpthis, the promotion PR and the release-owned-files guard. A few lines of trigger instead of a copied pipeline, and a central fix arrives by Dependabot bump.
 - **📋 Issue / PR templates** — bug report and feature request (`.yml` forms), questions routed to Discord, plus a PR checklist.
 - **📄 Standard meta** — `LICENSE`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`.
-- **🤖 Agent-ready** — `AGENTS.md`, `.tituskirch-skills.json`, baseline `.claude/settings.json` permissions, `pnpm skills:update` wiring.
+- **🤖 Agent-ready** — `AGENTS.md`, baseline `.claude/settings.json` permissions, `pnpm skills:update` wiring.
 
 The actual project code can be anything — PHP, Go, Rust, Vue, plain shell. `scaffold` only owns the meta layer that sits on top.
 
@@ -49,7 +49,7 @@ Every repo from this template is agent-ready on day one:
 
 - **`AGENTS.md`** — one set of guidance for Claude Code and vendor-neutral agent tools (Codex, OpenCode, Cursor, Copilot). Claude Code reads it only while no `CLAUDE.md` sits beside or above it.
 - **`.claude/settings.json`** — baseline permissions: read-only git, `git push` and the `pnpm` check scripts are allowed; destructive git (force-push, `reset --hard`, `clean -f`, …) is denied.
-- **`.tituskirch-skills.json`** — configures the [TitusKirch skills](https://github.com/TitusKirch/skills) (commit, PR, issue, release, docs) per repo.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) work without a configuration file. Use `update-tituskirch-skills` to add project preferences.
 
 Install the skill bundle, then keep project-scoped skills fresh:
 

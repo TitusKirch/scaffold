@@ -35,7 +35,7 @@ Every `.github/workflows/*.yml` is a stub calling a body in [`kirchDev/workflows
 > A repo created from this template has the `dev` config but **no `dev` branch**. Create it before the first Dependabot run — with `target-branch: 'dev'` pointing nowhere, Dependabot opens nothing.
 
 - Merge the promotion PR with a **merge commit, never a squash** — a squash collapses the `feat:`/`fix:` commits into one `chore:` and bumpthis cuts nothing.
-- **Main-only** is three removals: delete `promotion-pr.yml`, drop both `target-branch: 'dev'` lines from `.github/dependabot.yml`, set `pr.base` to `"main"` in `.tituskirch-skills.json`. Leave `dev` in the `ci.yml`/`codeql.yml` branch filters: a missing branch is a no-op, and without it PRs into `dev` get no CI.
+- For a **main-only** repo, delete `promotion-pr.yml` and drop both `target-branch: 'dev'` lines from `.github/dependabot.yml`. Leave `dev` in the `ci.yml`/`codeql.yml` branch filters: a missing branch is a no-op, and without it PRs into `dev` get no CI.
 - A variant that only deletes stays documented here, never vendored as files.
 
 ## Public vs private repos
@@ -46,7 +46,7 @@ Every `.github/workflows/*.yml` is a stub calling a body in [`kirchDev/workflows
 
 ## Agent setup
 
-- `.tituskirch-skills.json` configures the [TitusKirch skills](https://github.com/TitusKirch/skills); change it through the `tituskirch-skills-config` skill.
+- The [TitusKirch skills](https://github.com/TitusKirch/skills) use their defaults. Use `update-tituskirch-skills` to add repository preferences if needed.
 - The skills are installed with `pnpm dlx skills add TitusKirch/skills`, never vendored. `pnpm skills:update` refreshes the project-scoped ones in `skills-lock.json`.
 - `.claude/settings.local.json` holds per-machine overrides and is gitignored.
 
